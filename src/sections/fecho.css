@@ -51,8 +51,18 @@
   position: relative; z-index: 2; display: flex; justify-content: space-between; gap: 12px; padding: 16px var(--margem); background: var(--tinta); color: var(--papel);
   font: 800 13px/1.3 var(--f-titulo); text-transform: uppercase; letter-spacing: 0.04em;
 }
+.rodape__base { align-items: center; }
+.rodape__credito {
+  display: inline-flex; align-items: center; gap: 10px; min-height: 44px; color: inherit; text-decoration: none;
+  border-radius: 8px; transition: opacity 0.2s;
+}
+.rodape__credito img { height: 26px; width: auto; display: block; }
+@media (hover: hover) { .rodape__credito:hover { opacity: 0.8; } }
+.rodape__credito:active { opacity: 0.65; }
+.rodape__credito:focus-visible { outline: 3px solid var(--acento); outline-offset: 4px; }
 @media (max-width: 760px) {
   .rodape { --domo: 22px; }
+  .rodape__base { align-items: flex-start; }
   .fecho__titulo { font-size: calc(44 * var(--su)); }
   .fecho__botoes .botao { flex: 1; padding: 0 12px; }
   .rodape__topo { grid-template-columns: 1fr 1fr; gap: 28px 18px; }
