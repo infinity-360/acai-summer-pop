@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cardápio · Açaí Summer Pop</title>
+<meta name="description" content="Cardápio da Açaí Summer Pop: açaí, barca, roleta, fondue, salgados e bebidas. Rua Rio Branco, 571, Centro, Apucarana-PR.">
+<meta name="theme-color" content="#6a1fc9">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<!-- Cardápio simples: uma página, sem build. Preços copiados do iFood da loja em 08/12/2026; para mudar, edite o texto abaixo. -->
+<style>
+  :root { --roxo: #6a1fc9; --roxo-escuro: #4b1392; --amarelo: #ffd400; --texto: #222; --cinza: #6b6b6b; --linha: #e7e3ee; --fundo: #f6f4f9; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 16px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; color: var(--texto); background: var(--fundo); }
+  a { color: inherit; }
+  .pagina { max-width: 720px; margin: 0 auto; background: #fff; min-height: 100vh; padding-bottom: 96px; }
+
+  .capa { height: 150px; background: #ddd url(img/capa.webp) center 40% / cover; }
+  .loja { padding: 0 16px 14px; border-bottom: 1px solid var(--linha); }
+  .loja__marca { display: flex; align-items: flex-end; gap: 12px; margin-top: -34px; }
+  .loja__logo { width: 72px; height: 72px; flex: none; border-radius: 50%; background: var(--roxo); border: 4px solid #fff; color: var(--amarelo);
+    display: grid; place-items: center; font-weight: 800; font-size: 14px; line-height: 1.05; text-align: center; }
+  .loja h1 { margin: 0 0 4px; font-size: 22px; }
+  .loja p { margin: 6px 0 0; color: var(--cinza); font-size: 14px; }
+  .status { display: inline-block; padding: 2px 8px; border-radius: 4px; font-size: 13px; font-weight: 700; background: #e9f7ee; color: #17803d; }
+  .status.fechado { background: #fdecec; color: #b42318; }
+
+  .abas { position: sticky; top: 0; z-index: 5; display: flex; gap: 6px; overflow-x: auto; padding: 10px 16px; background: #fff; border-bottom: 1px solid var(--linha); scrollbar-width: none; }
+  .abas::-webkit-scrollbar { display: none; }
+  .abas a { flex: none; padding: 7px 14px; border-radius: 999px; border: 1px solid var(--linha); text-decoration: none; font-size: 14px; font-weight: 600; white-space: nowrap; }
+  .abas a.ativa { background: var(--roxo); border-color: var(--roxo); color: #fff; }
+
+  section { padding: 6px 16px 4px; scroll-margin-top: 58px; }
+  h2 { margin: 18px 0 2px; font-size: 19px; }
+  .nota { margin: 0 0 6px; color: var(--cinza); font-size: 13px; }
+  .item { display: flex; gap: 14px; padding: 14px 0; border-bottom: 1px solid var(--linha); }
+  .item:last-child { border-bottom: 0; }
+  .item__texto { flex: 1; min-width: 0; }
+  .item h3 { margin: 0; font-size: 16px; font-weight: 600; }
+  .item p { margin: 4px 0 8px; color: var(--cinza); font-size: 14px; }
+  .preco { font-weight: 700; }
+  .preco small { font-weight: 400; color: var(--cinza); font-size: 13px; }
+  .item img { width: 96px; height: 96px; flex: none; border-radius: 8px; object-fit: cover; background: #eee; }
+
+  .rodape { padding: 22px 16px; color: var(--cinza); font-size: 13px; text-align: center; }
+  .rodape a { color: var(--roxo-escuro); }
+
+  .pedir { position: fixed; left: 0; right: 0; bottom: 0; z-index: 10; background: #fff; border-top: 1px solid var(--linha); padding: 10px 16px calc(10px + env(safe-area-inset-bottom)); }
+  .pedir__botoes { max-width: 688px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .pedir a { display: block; min-height: 46px; padding: 12px; border-radius: 8px; text-align: center; text-decoration: none; font-weight: 700; font-size: 15px; }
+  .pedir .ifood { background: #ea1d2c; color: #fff; }
+  .pedir .zap { background: #1fa855; color: #fff; }
+  .pedir a:hover { filter: brightness(0.94); }
+  a:focus-visible { outline: 3px solid var(--amarelo); outline-offset: 2px; }
+</style>
+</head>
+<body>
+<div class="pagina">
+  <div class="capa" role="img" aria-label="Mural tropical da loja Açaí Summer Pop"></div>
+  <header class="loja">
+    <div class="loja__marca">
+      <div class="loja__logo" aria-hidden="true">Summer<br>Pop</div>
+      <div>
+        <h1>Açaí Summer Pop</h1>
+        <span class="status" id="status">Todo dia, 12h às 19h</span>
+      </div>
+    </div>
+    <p>Sorvetes e açaí · R. Rio Branco, 571 · Centro · Apucarana-PR (em frente ao terminal urbano)</p>
+  </header>
+
+  <nav class="abas" aria-label="Categorias">
+    <a href="#acai">Açaí</a>
+    <a href="#fondue">Fondue</a>
+    <a href="#salgados">Salgados</a>
+    <a href="#inverno">Inverno</a>
+    <a href="#bebidas">Bebidas</a>
+  </nav>
+
+  <main>
+    <section id="acai">
+      <h2>Açaí</h2>
+      <p class="nota">Os complementos são escolhidos na hora do pedido.</p>
+      <div class="item">
+        <div class="item__texto"><h3>Açaí 330 ml</h3><p>Com 2 complementos.</p><span class="preco"><small>a partir de</small> R$ 28,80</span></div>
+        <img src="img/acai-330.webp" alt="Copos de açaí com morango" loading="lazy">
+      </div>
+      <div class="item">
+        <div class="item__texto"><h3>Açaí 440 ml</h3><p>Com 3 complementos.</p><span class="preco"><small>a partir de</small> R$ 28,80</span></div>
+        <img src="img/acai-330.webp" alt="Copos de açaí com morango" loading="lazy">
+      </div>
+      <div class="item">
+        <div class="item__texto"><h3>Açaí 550 ml</h3><p>Com 4 complementos.</p><span class="preco"><small>a partir de</small> R$ 33,80</span></div>
+        <img src="img/acai-550.webp" alt="Copo de açaí com frutas por cima" loading="lazy">
+      </div>
+      <div class="item">
+        <div class="item__texto"><h3>Açaí 770 ml</h3><p>Com 4 complementos.</p><span class="preco"><small>a partir de</small> R$ 39,90</span></div>
+        <img src="img/acai-770.webp" alt="Copo grande de açaí" loading="lazy">
+      </div>
+      <div class="item">
+        <div class="item__texto"><h3>Monte sua barca · 1200 ml</h3><p>Com 5 complementos.</p><span class="preco">R$ 69,90</span></div>
+        <img src="img/barca.webp" alt="Barca de açaí com banana, granola, leite em pó e morango" loading="lazy">
+      </div>
+      <div class="item">
+        <div class="item__texto"><h3>Monte sua roleta</h3><p>Com 5 complementos.</p><span class="preco">R$ 65,90</span></div>
+        <img src="img/roleta.webp" alt="Roleta de açaí com morango, banana, confeitos e leite condensado" loading="lazy">
+      </div>
+    </section>
+
+    <section id="fondue">
+      <h2>Fondue</h2>
+      <div class="item">
+        <div class="item__texto"><h3>Fondue</h3><p>Frutas e marshmallow com caldas de chocolate com avelã e de Ninho.</p><span class="preco">R$ 35,00</span></div>
+        <img src="img/fondue.webp" alt="Fondue com morango, uva, marshmallow e caldas" loading="lazy">
+      </div>
+    </section>
+
+    <section id="salgados">
+      <h2>Salgados</h2>
+      <div class="item">
+        <div class="item__texto"><h3>Mini salgados</h3><p>Coxinhas, bolinhas de queijo, quibes e mais. Serve 2 pessoas.</p><span class="preco">R$ 31,90</span></div>
+        <img src="img/mini-salgados.webp" alt="Copo de mini salgados: coxinha, bolinha de queijo e quibe" loading="lazy">
+      </div>
+    </section>
+
+    <section id="inverno">
+      <h2>Inverno</h2>
+      <div class="item">
+        <div class="item__texto"><h3>Combo Crush</h3><p>Copão de açaí tradicional recheado e mini salgados.</p><span class="preco">R$ 49,90</span></div>
+        <img src="img/combo-crush.webp" alt="Copão de açaí com frutas ao lado de mini salgados" loading="lazy">
+      </div>
+    </section>
+
+    <section id="bebidas">
+      <h2>Bebidas</h2>
+      <div class="item"><div class="item__texto"><h3>Coca-Cola lata 350 ml</h3><span class="preco">R$ 7,50</span></div></div>
+      <div class="item"><div class="item__texto"><h3>Coca-Cola Zero Açúcar lata 350 ml</h3><span class="preco">R$ 7,50</span></div></div>
+      <div class="item"><div class="item__texto"><h3>Sprite lata 350 ml</h3><span class="preco">R$ 7,50</span></div></div>
+    </section>
+  </main>
+
+  <footer class="rodape">
+    <p>Preços do cardápio do iFood. Na loja, confirme no balcão.</p>
+    <p>WhatsApp <a href="https://wa.me/5543996116172">(43) 99611-6172</a> · <a href="https://www.instagram.com/acaisummerpop571/">@acaisummerpop571</a> · <a href="../">Site da loja</a></p>
+    <p>Desenvolvido por <a href="https://infinityview360.com.br">Infinity 360</a></p>
+  </footer>
+</div>
+
+<div class="pedir">
+  <div class="pedir__botoes">
+    <a class="ifood" href="https://www.ifood.com.br/delivery/apucarana-pr/acai-summer-pop-centro/e322062e-9e50-4134-bf10-e864f069450d" target="_blank" rel="noopener">Pedir no iFood</a>
+    <a class="zap" href="https://wa.me/5543996116172?text=Oi%2C%20Summer%20Pop!%20Vi%20o%20card%C3%A1pio%20e%20quero%20fazer%20um%20pedido." target="_blank" rel="noopener">Pedir no WhatsApp</a>
+  </div>
+</div>
+
+<script>
+  // Aberto/fechado pelo horário de Brasília (todo dia, 12h às 19h)
+  (function () {
+    var hora = Number(new Intl.DateTimeFormat('pt-BR', { timeZone: 'America/Sao_Paulo', hour: 'numeric', hour12: false }).format(new Date()));
+    var el = document.getElementById('status');
+    var aberto = hora >= 12 && hora < 19;
+    el.textContent = aberto ? 'Aberto agora · até 19h' : 'Fechado · abre às 12h';
+    if (!aberto) el.classList.add('fechado');
+  })();
+
+  // Marca a categoria que está na tela
+  (function () {
+    var abas = document.querySelectorAll('.abas a');
+    var io = new IntersectionObserver(function (entradas) {
+      entradas.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        abas.forEach(function (a) {
+          var ativa = a.getAttribute('href') === '#' + e.target.id;
+          a.classList.toggle('ativa', ativa);
+          if (ativa) a.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+        });
+      });
+    }, { rootMargin: '-60px 0px -70% 0px' });
+    document.querySelectorAll('main section').forEach(function (s) { io.observe(s); });
+  })();
+</script>
+</body>
+</html>
