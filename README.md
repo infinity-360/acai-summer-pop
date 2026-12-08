@@ -2,7 +2,7 @@
 
 Site da **Açaí Summer Pop**, sorvetes e açaí na Rua Rio Branco, 571, Centro, Apucarana-PR (em frente ao terminal urbano), com **tour virtual 360°** da loja e pedidos pelo iFood e WhatsApp.
 
-**Site no ar:** https://infinity-360.github.io/infinity-360/
+**Site no ar:** https://infinity-360.github.io/acai-summer-pop/
 
 ## Rodar
 ```
