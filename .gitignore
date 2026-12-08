@@ -1,0 +1,5 @@
+node_modules/
+dist/
+.claude/settings.local.json
+# o pacote original da demo (prints de conceito, receitas): não entra no site
+arquivos/

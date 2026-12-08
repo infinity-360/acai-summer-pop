@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Açaí Summer Pop · sorvetes e açaí em Apucarana</title>
+  <meta name="description" content="Açaí e sorvete do seu jeito na Rua Rio Branco, 571, em frente ao terminal urbano de Apucarana-PR. Loja, tour 360° e delivery pelo iFood e WhatsApp.">
+  <meta name="theme-color" content="#7a22e6">
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preload" as="image" href="./img/janela.webp" type="image/webp">
+  <!-- primeira pintura: nunca a página crua. Liga o tema (?tema=) e a abertura antes de qualquer arquivo.
+       Com ?pronto (ou movimento reduzido, ou link com âncora) a página nasce montada. -->
+  <script>
+    (function () {
+      var r = document.documentElement;
+      r.classList.add('js');
+      var t = /[?&]tema=(uva|limao)\b/.exec(location.search);
+      if (t) r.classList.add('tema-' + t[1]);
+      if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+      var reduzido = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (reduzido) r.classList.add('reduzido');
+      var pronto = /[?&]pronto\b/.test(location.search) || reduzido || location.hash.length > 1;
+      if (!pronto) {
+        r.classList.add('abertura-on');
+        setTimeout(function () { if (!window.__purpa) r.classList.remove('abertura-on'); }, 4000);
+      }
+    })();
+  </script>
+  <style>
+    html { --bloco: #7a22e6; --tinta: #170a1f; background: var(--bloco); }
+    html.tema-uva { --bloco: #5e1a8c; --tinta: #12071a; }
+    body { margin: 0; }
+    html:not(.assentou) *, html:not(.assentou) ::before, html:not(.assentou) ::after { transition: none !important; }
+    /* enquanto a abertura não começa, as peças que entram por ela ficam escondidas */
+    .abertura-on .hero__copo, .abertura-on .hero__extra, .abertura-on .hero__base > * { visibility: hidden; }
+  </style>
+  <link rel="stylesheet" href="/src/styles/site.css">
+</head>
+<body>
+  <!-- @secao nav -->
+  <main>
+    <!-- @secao hero -->
+    <!-- @secao passagem -->
+    <!-- @secao manifesto -->
+    <!-- @secao cardapio -->
+    <!-- @secao monte -->
+    <!-- @secao delivery -->
+    <!-- @secao tour -->
+    <!-- @secao fecho -->
+  </main>
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>

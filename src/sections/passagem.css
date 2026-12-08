@@ -1,0 +1,18 @@
+/* a cena da passagem: a foto fica presa, e o símbolo da marca aparece e cresce até virar o fundo do manifesto */
+.passagem { position: relative; height: 270svh; background: var(--tinta); }
+.passagem__fixa { position: sticky; top: 0; height: 100svh; overflow: hidden; }
+.passagem__foto { position: absolute; left: 0; top: -8%; width: 100%; height: 116%; object-fit: cover; will-change: transform; }
+.passagem__faixa { position: absolute; z-index: 1; left: 0; right: 0; top: 12svh; overflow: hidden; }
+.faixa__fila { display: flex; width: max-content; animation: ticker 30s linear infinite; }
+.faixa__fila span {
+  font: calc(min(9vw, 15svh)) / 1 var(--f-nome); text-transform: uppercase; color: var(--papel);
+  padding-right: 0.45em; white-space: nowrap;
+}
+.passagem__simbolo {
+  position: absolute; z-index: 2; left: 50%; top: 50%; width: min(28vmin, 250px); overflow: visible;
+  /* o centro do corpo do copo (y 89 de 120) fica no meio da tela, e é dele que o copo cresce */
+  translate: -50% -74%; transform-origin: 50% 74%;
+}
+.passagem__simbolo path {
+  fill: var(--bloco); stroke: var(--papel); stroke-width: 3px; vector-effect: non-scaling-stroke; paint-order: stroke; stroke-linejoin: round;
+}

@@ -1,0 +1,24 @@
+<section class="tour" id="tour">
+  <div class="tour__cartao">
+    <div class="tour__texto">
+      <h2 class="titulo">Dá um rolê na loja</h2>
+      <p class="tour__sub">Gira, arrasta e entra: a loja inteira em 360°, da calçada da Rio Branco até o balcão de complementos.</p>
+      <dl class="tour__numeros">
+        <div><dt>Endereço</dt><dd>Rio Branco, 571</dd></div>
+        <div><dt>Todo dia</dt><dd>12h às 19h</dd></div>
+        <div><dt>Google</dt><dd>5,0 ★</dd></div>
+      </dl>
+      <a class="botao" href="https://www.google.com/maps/place/A%C3%A7a%C3%AD+Summer+pop/@-23.554495,-51.4596329,17z/data=!3m1!4b1!4m6!3m5!1s0x94ec99ef0b243627:0x361f71aff0a774aa!8m2!3d-23.554495!4d-51.4596329!16s%2Fg%2F11p682pr_z" target="_blank" rel="noopener">Como chegar</a>
+    </div>
+    <!-- o tour 360 (motion/tour.js carrega o Pannellum quando a seção chega perto) -->
+    <div class="tour__foto">
+      <div class="tour__vista" id="tour-vista" role="application" aria-label="Tour 360° da loja: arraste para olhar em volta e clique nas setas para andar"></div>
+      <div class="tour__cenas" role="group" aria-label="Lugares do tour">
+        <button type="button" class="tour__cena" data-cena="fachada" aria-pressed="true">Calçada</button>
+        <button type="button" class="tour__cena" data-cena="salao" aria-pressed="false">Salão</button>
+        <button type="button" class="tour__cena" data-cena="balcao" aria-pressed="false">Balcão</button>
+      </div>
+    </div>
+    <p class="tour__picho" aria-hidden="true">Tour 360</p>
+  </div>
+</section>

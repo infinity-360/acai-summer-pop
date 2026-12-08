@@ -1,0 +1,33 @@
+Fotos novas da Purpa: salve aqui, em PNG, com estes nomes, e rode `npm run imagens` da raiz do projeto.
+O script (fonte/imagens.mjs) só mexe nas fotos que estiverem nesta pasta e grava em public/img/ com os nomes que o
+HTML já usa. Para refazer uma só: `npm run imagens -- copo` (ou fachada, complementos, f-entrega...).
+
+copo.png            o copo de açaí de frente, inteiro, num fundo liso e claro, iluminado por igual (para o recorte).
+                    Vira public/img/copo.webp (900 px de largura, recortado, com o contorno branco de adesivo).
+                    É o copo do hero, do cardápio, do app desenhado e do rodapé.
+                    Proporção da demo: 0,535 (742 × 1387 depois do recorte). Com outra proporção, acerte
+                    --copo-ar em src/sections/hero.css e o width/height da <img class="copo"> em hero.html.
+
+complementos.png    uma folha com seis complementos numa grade 3 × 2, cada um sozinho na sua célula, com folga, num
+complementos2.png   fundo cinza-claro liso. A ordem das células (da esquerda para a direita, de cima para baixo):
+                    complementos:  morango, banana, granola, leite, pacoca, kiwi
+                    complementos2: uva, coco, granulado, castanha, avela, condensado
+                    Cada célula vira public/img/extra-<nome>.webp (420 px, recortada, com contorno de adesivo).
+                    Os seis da primeira folha também ficam em volta do copo no hero.
+
+fachada.png         a loja vista de fora (quadro deitado, perto de 4 : 3,4). Vira public/img/fachada.webp (1400 px).
+
+f-montando.png      as seis fotos quadradas da fita do manifesto (a "comanda"). Viram public/img/fotos/<nome>.webp
+f-colher.png        (720 × 720; uma foto que não for quadrada é cortada no meio).
+f-dividindo.png
+f-entrega.png
+f-academia.png
+f-balcao.png
+
+Recortes (copo e complementos): no macOS 14 ou mais novo o script recorta sozinho (fonte/recorta.swift). Em outro
+sistema, recorte antes com qualquer removedor de fundo e salve o PNG transparente ao lado, com -recorte no nome:
+copo-recorte.png, extra-morango-recorte.png... (as células de cada folha, extra-<nome>.png, o script corta na
+primeira vez que roda; recorte cada uma e rode de novo).
+
+As duas fotos de banco (a de dentro das letras do hero e a da passagem) não saem daqui: `npm run fotos` baixa as da
+demo; para usar as suas, ver a seção "Personalizar" do guia.

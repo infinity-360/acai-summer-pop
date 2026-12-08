@@ -1,0 +1,29 @@
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; -webkit-tap-highlight-color: transparent; overflow-x: clip; overscroll-behavior-x: none; }
+body {
+  background: var(--bloco); color: var(--tinta);
+  font-family: var(--f-titulo); font-weight: 600; font-size: calc(17 * var(--su)); line-height: 1.4;
+  -webkit-font-smoothing: antialiased; overflow-x: clip;
+}
+img, svg { display: block; max-width: 100%; }
+a { color: inherit; }
+button { font: inherit; color: inherit; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* botão de borda grossa e sombra dura: afunda no hover e no clique */
+.botao {
+  display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+  height: 50px; padding: 0 22px; border: var(--borda) solid var(--tinta); border-radius: 12px;
+  background: var(--papel); color: var(--tinta); box-shadow: var(--sombra);
+  font: 900 15px/1 var(--f-titulo); letter-spacing: 0.02em; text-transform: uppercase; text-decoration: none;
+  white-space: nowrap; cursor: pointer; transition: transform 0.18s var(--ease), box-shadow 0.18s var(--ease), background-color 0.18s;
+}
+.botao--acento { background: var(--acento); }
+.botao svg { width: 18px; height: 18px; }
+@media (hover: hover) { .botao:hover { transform: translate(2px, 2px); box-shadow: 2px 2px 0 var(--tinta); } }
+.botao:active { transform: translate(4px, 4px); box-shadow: 0 0 0 var(--tinta); transition-duration: 0.06s; }
+.botao:focus-visible { outline: 3px solid var(--acento); outline-offset: 3px; }
+
+/* movimento reduzido (classe ligada no <head>): as faixas e o selo param, nada balança */
+.reduzido .ticker__fila, .reduzido .faixa__fila, .reduzido .comanda__fotos, .reduzido .comanda__texto, .reduzido .tamanho__selo { animation: none; }
+.reduzido *, .reduzido ::before, .reduzido ::after { scroll-behavior: auto; }

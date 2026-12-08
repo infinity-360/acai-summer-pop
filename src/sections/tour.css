@@ -1,0 +1,62 @@
+.tour { background: var(--tinta); padding: 0 var(--margem) calc(140 * var(--su)); }
+.tour__cartao {
+  position: relative; max-width: 1200px; margin: 0 auto; background: var(--bloco); border-radius: 24px;
+  border: var(--borda) solid var(--papel); padding: calc(54 * var(--su)); display: grid; grid-template-columns: 0.8fr 1.2fr;
+  gap: calc(48 * var(--su)); align-items: center; overflow: hidden;
+}
+.tour__sub { margin: calc(20 * var(--su)) 0 0; max-width: 440px; font: 600 calc(17 * var(--su))/1.45 var(--f-titulo); }
+.tour__numeros { margin: calc(30 * var(--su)) 0; display: grid; grid-template-columns: repeat(3, auto); gap: 22px; justify-content: start; }
+.tour__numeros div { border-left: var(--borda) solid var(--tinta); padding-left: 12px; }
+.tour__numeros dt { font: 800 12px/1.2 var(--f-titulo); text-transform: uppercase; letter-spacing: 0.04em; }
+.tour__numeros dd { margin: 6px 0 0; font: 900 calc(22 * var(--su))/1.1 var(--f-titulo); white-space: nowrap; }
+.tour__foto {
+  position: relative; z-index: 1; border-radius: 16px; overflow: hidden; border: var(--borda) solid var(--tinta);
+  aspect-ratio: 4 / 3.2; box-shadow: 6px 6px 0 var(--tinta); background: var(--tinta);
+}
+.tour__vista { position: absolute; inset: 0; cursor: grab; }
+.tour__vista:active { cursor: grabbing; }
+.tour__vista:focus-visible { outline: 3px solid var(--acento); outline-offset: -6px; }
+/* os três lugares, em pílulas no pé do visor */
+.tour__cenas { position: absolute; left: 12px; bottom: 12px; z-index: 3; display: flex; gap: 6px; flex-wrap: wrap; }
+.tour__cena {
+  min-height: 44px; padding: 0 16px; border-radius: 999px; border: var(--borda) solid var(--tinta); background: var(--papel);
+  color: var(--tinta); font: 900 13px/1 var(--f-titulo); text-transform: uppercase; letter-spacing: 0.02em; cursor: pointer;
+  box-shadow: var(--sombra); transition: transform 0.15s var(--ease), box-shadow 0.15s var(--ease), background 0.15s;
+}
+.tour__cena[aria-pressed="true"] { background: var(--acento); }
+@media (hover: hover) { .tour__cena:hover { transform: translate(2px, 2px); box-shadow: 2px 2px 0 var(--tinta); } }
+.tour__cena:active { transform: translate(4px, 4px); box-shadow: 0 0 0 var(--tinta); }
+.tour__cena:focus-visible { outline: 3px solid var(--acento); outline-offset: 3px; }
+/* os pontos do Pannellum: setas de andar e balões de informação, no estilo da casa */
+.tour .pnlm-container { background: var(--tinta); font-family: var(--f-titulo); }
+.tour .pnlm-controls { border: var(--borda) solid var(--tinta); border-radius: 12px; box-shadow: var(--sombra); background-color: var(--papel); }
+.tour .pnlm-controls-container { top: 12px; left: 12px; }
+.tour .pnlm-load-box, .tour .pnlm-about-msg { font-family: var(--f-titulo); }
+.tour .pnlm-panorama-info { display: none !important; }  /* o nome da cena já está nas pílulas */
+.tour .pnlm-hotspot-base.tour-ponto {
+  width: 46px; height: 46px; margin: -23px 0 0 -23px; border-radius: 50%; background: var(--acento); border: var(--borda) solid var(--tinta);
+  box-shadow: var(--sombra); cursor: pointer; display: grid; place-items: center;
+}
+.tour .tour-ponto::before { content: ''; width: 14px; height: 14px; border: solid var(--tinta); border-width: 0 4px 4px 0; rotate: -135deg; translate: 0 3px; }
+.tour .tour-ponto.tour-info::before { content: 'i'; width: auto; height: auto; border: 0; rotate: none; translate: none; font: 900 22px/1 var(--f-titulo); color: var(--tinta); }
+.tour .tour-ponto span {
+  position: absolute; bottom: calc(100% + 10px); left: 50%; translate: -50% 0; white-space: nowrap; padding: 7px 12px; border-radius: 999px;
+  background: var(--tinta); color: var(--papel); font: 800 13px/1 var(--f-titulo); text-transform: uppercase; pointer-events: none;
+  visibility: visible !important; width: auto !important; margin: 0 !important; transform: none !important;
+}
+.tour .tour-ponto span::after { display: none; }
+@media (hover: hover) { .tour .tour-ponto:hover { background: var(--papel); } }  /* sem transform: o Pannellum posiciona o ponto por transform */
+.tour__picho {
+  position: absolute; left: calc(40 * var(--su)); bottom: calc(-22 * var(--su)); margin: 0; pointer-events: none;
+  font: 400 calc(150 * var(--su))/1 var(--f-picho); color: var(--tinta); opacity: 0.9; rotate: -4deg; white-space: nowrap;
+}
+.tour__texto { position: relative; z-index: 1; padding-bottom: calc(60 * var(--su)); }
+@media (max-width: 760px) {
+  .tour__cartao { grid-template-columns: 1fr; padding: 26px 20px 30px; }
+  .tour__numeros { grid-template-columns: 1fr; gap: 14px; }
+  .tour__numeros dd { font-size: 26px; }
+  .tour__picho { font-size: 66px; left: 14px; bottom: -10px; } /* a palavra inteira na largura do cartão */
+  .tour__texto { padding-bottom: 0; }
+  .tour__foto { margin-bottom: 52px; aspect-ratio: 1 / 1.1; }
+  .tour__cena { padding: 0 12px; font-size: 12px; }
+}

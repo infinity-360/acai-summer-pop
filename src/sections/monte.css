@@ -1,0 +1,27 @@
+.monte { background: var(--papel); padding: 0 0 calc(140 * var(--su)); overflow-x: clip; }
+.monte__topo { position: relative; z-index: 4; text-align: center; padding: 0 var(--margem); } /* "QUATRO" sobe para cima do topo da seção: fica acima do cardápio (z-index 3) */
+.monte__titulo .picho__nova { font-size: 0.82em; }
+
+/* figurinhas: os complementos soltos como adesivos, em duas fileiras que andam em sentidos opostos */
+.figurinhas { margin-top: calc(56 * var(--su)); display: grid; gap: calc(26 * var(--su)); }
+.figurinhas__fila { list-style: none; margin: 0; padding: 0; display: flex; gap: calc(34 * var(--su)); width: max-content; will-change: transform; }
+.figurinhas__fila li {
+  flex: none; width: calc(190 * var(--su)); display: grid; justify-items: center; gap: 10px;
+}
+.figurinhas__fila li:nth-child(odd) { rotate: -5deg; }
+.figurinhas__fila li:nth-child(even) { rotate: 4deg; translate: 0 14px; }
+.figurinhas__fila img {
+  width: 100%; height: calc(150 * var(--su)); object-fit: contain;
+  filter: drop-shadow(4px 4px 0 var(--tinta)); transition: transform 0.4s cubic-bezier(0.34, 1.7, 0.5, 1);
+}
+.figurinhas__fila span {
+  padding: 7px 12px; border-radius: 999px; background: var(--tinta); color: var(--papel);
+  font: 800 13px/1 var(--f-titulo); text-transform: uppercase; letter-spacing: 0.04em; white-space: nowrap;
+}
+@media (hover: hover) { .figurinhas__fila li:hover img { transform: scale(1.1) rotate(-6deg); } }
+@media (max-width: 760px) {
+  .figurinhas__fila li { width: 128px; }
+  .figurinhas__fila img { height: 104px; }
+}
+/* aqui a palavra nova vai por cima (embaixo da primeira linha está a segunda) */
+.monte__titulo .picho__nova { top: 0; translate: -46% -86%; }

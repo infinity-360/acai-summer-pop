@@ -1,0 +1,74 @@
+.delivery { background: var(--tinta); color: var(--papel); padding: calc(140 * var(--su)) var(--margem); overflow: clip; }
+.delivery__grade {
+  max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: 1.05fr 0.95fr; align-items: center; gap: 48px;
+}
+.delivery__titulo { color: var(--papel); max-width: 9em; }
+.delivery__sub { margin: calc(22 * var(--su)) 0 0; max-width: 470px; font: 500 calc(18 * var(--su))/1.45 var(--f-titulo); opacity: 0.88; }
+.delivery__fatos { list-style: none; margin: calc(34 * var(--su)) 0 0; padding: 0; display: grid; gap: 0; max-width: 470px; }
+.delivery__fatos li {
+  display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding: 14px 0;
+  border-top: 2px solid rgb(255 246 234 / 0.18);
+}
+.delivery__fatos li:last-child { border-bottom: 2px solid rgb(255 246 234 / 0.18); }
+.delivery__fatos b { font: 900 18px/1.2 var(--f-titulo); text-transform: uppercase; color: var(--acento); }
+.delivery__fatos span { font: 500 15px/1.3 var(--f-titulo); opacity: 0.8; text-align: right; }
+.delivery__botoes { display: flex; gap: 12px; margin-top: calc(34 * var(--su)); flex-wrap: wrap; }
+.delivery .botao { --sombra: 4px 4px 0 var(--bloco); box-shadow: var(--sombra); }
+@media (hover: hover) { .delivery .botao:hover { box-shadow: 2px 2px 0 var(--bloco); } }
+
+/* o celular: a tela do app feita em HTML (troque pelos prints do app do cliente, se houver) */
+.celular { position: relative; display: grid; place-items: center; min-height: calc(600 * var(--su)); }
+.celular::before {
+  content: ''; position: absolute; width: calc(480 * var(--su)); aspect-ratio: 1; border-radius: 50%; background: var(--bloco);
+}
+.celular__corpo {
+  position: relative; width: calc(290 * var(--su)); aspect-ratio: 9 / 19; border-radius: calc(44 * var(--su));
+  background: #0b0510; padding: calc(10 * var(--su)); box-shadow: 14px 18px 0 rgb(0 0 0 / 0.35);
+  border: 2px solid rgb(255 246 234 / 0.15); will-change: transform;
+}
+/* a inclinação é do GSAP (motion/secoes.js); no CSS ela somava com a dele no Safari. Sem movimento, fica parada aqui */
+@media (prefers-reduced-motion: reduce) { .celular__corpo { rotate: 9deg; } }
+.celular__tela {
+  height: 100%; border-radius: calc(35 * var(--su)); background: var(--papel); color: var(--tinta); overflow: hidden;
+  display: flex; flex-direction: column; padding: calc(22 * var(--su)) calc(16 * var(--su)) calc(16 * var(--su));
+  font-size: calc(12 * var(--su));
+}
+.app__topo { display: flex; justify-content: space-between; align-items: center; }
+.app__marca { font: calc(17 * var(--su))/1 var(--f-nome); text-transform: uppercase; color: var(--bloco); }
+.app__sacola {
+  width: calc(26 * var(--su)); height: calc(26 * var(--su)); border-radius: 50%; display: grid; place-items: center;
+  background: var(--tinta); color: var(--papel); font: 900 calc(12 * var(--su))/1 var(--f-titulo);
+}
+.app__titulo { margin: calc(16 * var(--su)) 0 0; font: 900 calc(22 * var(--su))/1 var(--f-titulo); text-transform: uppercase; }
+/* o copo ocupa só a altura que sobra na tela (preso nela): com rótulos mais curtos, em outro idioma, ele não cresce por
+   cima dos tamanhos */
+.app__copo { flex: 1; min-height: 0; position: relative; }
+.app__copo img {
+  position: absolute; inset: calc(8 * var(--su)) 0; margin: auto; width: 100%; height: calc(100% - 16 * var(--su));
+  max-height: calc(190 * var(--su)); object-fit: contain;
+}
+.app__tamanhos { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; padding: 4px; border-radius: 12px; background: var(--lilas); }
+.app__tamanhos span { text-align: center; padding: calc(7 * var(--su)) 0; border-radius: 9px; font: 900 calc(12 * var(--su))/1 var(--f-titulo); }
+.app__tamanhos .ativo { background: var(--bloco); color: var(--papel); }
+.app__rotulo { margin: calc(12 * var(--su)) 0 calc(8 * var(--su)); font: 900 calc(12 * var(--su))/1 var(--f-titulo); text-transform: uppercase; display: flex; justify-content: space-between; align-items: baseline; gap: 0.6em; }
+.app__rotulo em { font-style: normal; color: var(--bloco); white-space: nowrap; }
+.app__chips { display: flex; flex-wrap: wrap; gap: 5px; }
+.chip {
+  padding: calc(6 * var(--su)) calc(9 * var(--su)); border-radius: 999px; border: 1.5px solid var(--tinta);
+  font: 800 calc(12 * var(--su))/1 var(--f-titulo); transition: background-color 0.25s, color 0.25s;
+}
+.chip.marcado { background: var(--tinta); color: var(--papel); }
+.app__pe {
+  margin-top: calc(14 * var(--su)); display: flex; justify-content: space-between; align-items: center;
+  padding: calc(6 * var(--su)) calc(6 * var(--su)) calc(6 * var(--su)) calc(14 * var(--su)); border-radius: 14px; background: var(--tinta); color: var(--papel);
+}
+.app__total { font: 900 calc(16 * var(--su))/1 var(--f-titulo); }
+.app__pedir { padding: calc(10 * var(--su)) calc(18 * var(--su)); border-radius: 10px; background: var(--acento); color: var(--tinta); font: 900 calc(13 * var(--su))/1 var(--f-titulo); text-transform: uppercase; }
+
+@media (max-width: 760px) {
+  .delivery__grade { grid-template-columns: 1fr; gap: 20px; }
+  .celular { min-height: 520px; }
+  .celular::before { width: 330px; }
+  .celular__corpo { width: 230px; }
+  .delivery__fatos span { font-size: 13px; }
+}

@@ -1,0 +1,13 @@
+@import url('https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Outfit:wght@500;600;800;900&family=Rubik+Wet+Paint&display=swap');
+@import './tokens.css';
+@import './base.css';
+@import '../sections/nav.css';
+@import '../sections/hero.css';
+@import '../sections/passagem.css';
+@import '../sections/manifesto.css';
+@import '../sections/cardapio.css';
+@import '../sections/monte.css';
+@import '../sections/delivery.css';
+@import 'pannellum/build/pannellum.css';
+@import '../sections/tour.css';
+@import '../sections/fecho.css';
